@@ -1,0 +1,39 @@
+name: Android Automated Compilation Engine
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build_dynamic_apk:
+    name: Execute Code Compile and Build Release Core APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Fetch Latest Source Code Pipeline Repository
+        uses: actions/checkout@v4
+
+      - name: Initialize Environment Variables Java JDK Development Setup
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      # ফোনের বদলে গিটহাবের নিজস্ব সার্ভারেই Gradle সেটআপ করার কমান্ড
+      - name: Setup Gradle Wrapper Engine
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+
+      - name: Run Background Optimization Core Compilation Engine Output Task
+        run: gradle assembleDebug --no-daemon
+
+      - name: Extract System Compiled Build Artefact Package Storage System
+        uses: actions/upload-artifact@v4
+        with:
+          name: child-device-monitoring-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk

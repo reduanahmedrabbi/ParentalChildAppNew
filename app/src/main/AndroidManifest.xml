@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.parental.control.childapp">
+
+    <!-- ইন্টারনেটের মাধ্যমে অ্যাডমিন প্যানেলে ডাটা পাঠানোর পারমিশন -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- লোকেশন ট্র্যাকিং পারমিশন (ব্যাকগ্রাউন্ড সহ) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- ক্যামেরা এবং মাইক্রোফোন অ্যাক্সেস -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- ফোনের ফাইল দেখার পারমিশন (গ্যালারি ভিউয়ের জন্য) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+
+    <!-- ব্যাকগ্রাউন্ডে অ্যাপ চালু রাখার পারমিশন -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- স্ক্রিন মনিটরিং এবং অন্যান্য অ্যাপের ওপর লক স্ক্রিন দেখানোর পারমিশন -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.NoActionBar">
+
+        <!-- মেইন স্ক্রিন (যেখান থেকে প্রথমবার সব পারমিশন অন করা হবে) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- মূল ব্যাকগ্রাউন্ড সার্ভিস (ডাটা আদান-প্রদান ও ট্র্যাকিং ইঞ্জিন) -->
+        <service
+            android:name=".services.ChildMonitoringService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- অ্যাপ ব্লকার ও স্ক্রিন মনিটরিং সার্ভিস -->
+        <service
+            android:name=".services.AppBlockerAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- নোটিফিকেশন রিডার সার্ভিস -->
+        <service
+            android:name=".services.NotificationReaderService"
+            android:label="NotificationReader"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- রিমোট লক এবং আনইনস্টল প্রোটেকশন রিসিভার (Device Admin) -->
+        <receiver
+            android:name=".receivers.CustomDeviceAdminReceiver"
+            android:description="@string/device_admin_description"
+            android:label="@string/device_admin_label"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_policies" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Secure Child Link</string>
+    <string name="accessibility_description">This service is required to monitor child safety, restrict unauthorized applications, and manage screen time dynamically.</string>
+    <string name="device_admin_label">Child Guard Administrator</string>
+    <string name="device_admin_description">Enables remote lock, wipe, and advanced security configurations to prevent uninstallation.</string>
+</resources>

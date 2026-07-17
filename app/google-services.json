@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "447797402248",
+    "project_id": "childmonitor-59779",
+    "storage_bucket": "childmonitor-59779.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:447797402248:android:93ac488df545f24a0edd3d",
+        "android_client_info": {
+          "package_name": "com.parental.control.childapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcQ6i8IM1WsaMOjTOAsJ8QRefEGaCyUKI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
